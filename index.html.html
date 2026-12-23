@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 — Notre année</title>
+
+  <!-- Google Fonts : Serif élégant + Sans-serif épuré -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!--
+  GUIDE RAPIDE :
+  - Placez ce fichier index.html et vos photos dans le même dossier.
+  - Nommez vos photos : janvier-1.jpg (ou .jpeg / .JPG / .JPEG) à decembre-4.
+  - (Optionnel) marrakech.jpg / .jpeg pour la photo sous le billet.
+  - Code d'accès : BIBI26 (majuscules ou minuscules).
+  -->
+
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --surface: #FFFFFF;
+      --blush: #E8C4C4;
+      --sage: #C5D5CB;
+      --peach: #F2D7C9;
+      --gold: #D4B483;
+      --text: #3A3532;
+      --text-muted: #7C736D;
+      --border: #EAE2DA;
+      --shadow-soft: 0 20px 50px rgba(58, 53, 50, 0.07);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(232, 196, 196, 0.32), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(197, 213, 203, 0.35), transparent 44%),
+        radial-gradient(circle at 82% 14%, rgba(242, 215, 201, 0.28), transparent 36%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* ===================== 1. ECRAN VERROUILLE ===================== */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(232, 196, 196, 0.42), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(197, 213, 203, 0.42), transparent 45%);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px 32px 42px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lock-card.shake {
+      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(5px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+
+    .lock-year {
+      font-family: var(--font-serif);
+      font-size: 3.6rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .lock-subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .pin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 15px 48px 15px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-cream);
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pin-input:focus {
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(212, 180, 131, 0.2);
+    }
+
+    .toggle-eye {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      border-radius: 50%;
+    }
+
+    .btn-primary {
+      border: none;
+      border-radius: 999px;
+      padding: 15px 28px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--blush), var(--peach));
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(232, 196, 196, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(232, 196, 196, 0.5);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .lock-error {
+      min-height: 20px;
+      font-size: 0.84rem;
+      color: #B4656A;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .lock-error.show {
+      opacity: 1;
+    }
+
+    /* ===================== 2. APPLICATION LIVRET ===================== */
+    #app {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+
+    #app.visible {
+      opacity: 1;
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 20px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .top-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: var(--text);
+    }
+
+    .book-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 8px 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      animation: pageFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ===================== COUVERTURE ===================== */
+    .cover-card {
+      width: 100%;
+      max-width: 540px;
+      min-height: 430px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 60px 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-card::before,
+    .cover-card::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .cover-card::before {
+      width: 210px;
+      height: 210px;
+      background: rgba(232, 196, 196, 0.32);
+      top: -80px;
+      left: -70px;
+    }
+
+    .cover-card::after {
+      width: 220px;
+      height: 220px;
+      background: rgba(197, 213, 203, 0.35);
+      bottom: -90px;
+      right: -70px;
+    }
+
+    .cover-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 7vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .cover-year {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .cover-divider {
+      width: 56px;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--blush), var(--gold), var(--sage));
+      margin-bottom: 22px;
+      border-radius: 2px;
+    }
+
+    .cover-note {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 340px;
+      margin-bottom: 32px;
+    }
+
+    /* ===================== PAGES MENSUELLES ===================== */
+    .month-card {
+      width: 100%;
+      max-width: 780px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .month-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .month-year {
+      font-size: 0.74rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .month-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .month-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .month-divider {
+      width: 44px;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--blush), var(--peach), var(--sage));
+      margin: 14px auto 0;
+      border-radius: 2px;
+    }
+
+    .photo-grid {
+      display: grid;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .photo-slot {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .photo-slot:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(58, 53, 50, 0.08);
+    }
+
+    .photo-slot.missing {
+      display: none !important;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Grilles adaptatives selon 1, 2, 3 ou 4 photos */
+    .photo-grid[data-count="1"] {
+      grid-template-columns: 1fr;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .photo-grid[data-count="1"] .photo-slot {
+      aspect-ratio: 4 / 5;
+      max-height: 450px;
+    }
+
+    .photo-grid[data-count="2"] {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .photo-grid[data-count="2"] .photo-slot {
+      aspect-ratio: 4 / 5;
+    }
+
+    .photo-grid[data-count="3"] {
+      grid-template-columns: 1.25fr 1fr;
+      grid-template-rows: repeat(2, 195px);
+    }
+    .photo-grid[data-count="3"] .photo-slot:not(.missing):first-of-type {
+      grid-row: span 2;
+    }
+
+    .photo-grid[data-count="4"] {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .photo-grid[data-count="4"] .photo-slot {
+      aspect-ratio: 4 / 3;
+    }
+
+    .empty-month-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 42px 20px;
+      border: 1.5px dashed var(--blush);
+      border-radius: var(--radius-md);
+      background: rgba(250, 248, 245, 0.78);
+      color: var(--text-muted);
+      gap: 10px;
+    }
+
+    .empty-month-placeholder.visible {
+      display: flex;
+    }
+
+    .ph-icon {
+      width: 36px;
+      height: 36px;
+      color: var(--gold);
+    }
+
+    .empty-month-placeholder p {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      max-width: 340px;
+    }
+
+    .empty-month-placeholder code {
+      font-size: 0.78rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--text);
+    }
+
+    /* ===================== 4. VRAI BILLET D'AVION VERTICAL (MOBILE FIRST) ===================== */
+    .reveal-wrapper {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .reveal-header {
+      margin-bottom: 18px;
+    }
+
+    .reveal-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .reveal-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 5vw, 2.4rem);
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .ticket {
+      position: relative;
+      background: var(--surface);
+      border-radius: 26px;
+      box-shadow: 0 22px 48px rgba(58, 53, 50, 0.1);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      text-align: left;
+    }
+
+    /* En-tête pastel du Boarding Pass */
+    .ticket-header {
+      background: linear-gradient(135deg, #E8C4C4 0%, #F2D7C9 52%, #C5D5CB 100%);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+    }
+
+    .ticket-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ticket-header-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .ticket-header-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    /* Corps principal du billet */
+    .ticket-body {
+      padding: 24px 24px 20px;
+    }
+
+    /* Zone d'itinéraire */
+    .route-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1.25fr;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #F2ECE6;
+      margin-bottom: 20px;
+    }
+
+    .route-stop.dest {
+      text-align: right;
+    }
+
+    .route-label {
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .route-city {
+      font-family: var(--font-sans);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .route-connector {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--gold);
+    }
+
+    .route-dot-line {
+      width: 18px;
+      height: 0;
+      border-top: 2px dotted var(--gold);
+    }
+
+    /* Panneau d'affichage façon aéroport */
+    .destination-board {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 126px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: #FAF8F5;
+      border: 1.5px solid var(--border);
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    .destination-board.spinning {
+      border-color: var(--gold);
+      animation: flapPulse 0.13s ease-in-out infinite alternate;
+    }
+
+    .destination-board.landed {
+      background: linear-gradient(135deg, rgba(232, 196, 196, 0.45), rgba(197, 213, 203, 0.48));
+      border-color: var(--gold);
+      color: var(--text);
+      transform: scale(1.03);
+    }
+
+    @keyframes flapPulse {
+      from { transform: translateY(-1px) scaleY(0.95); opacity: 0.85; }
+      to   { transform: translateY(1px) scaleY(1); opacity: 1; }
+    }
+
+    /* Grille d'informations du billet */
+    .ticket-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 14px;
+    }
+
+    .info-field .label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .info-field .value {
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    /* Séparateur réaliste de billet détachable avec encoches */
+    .ticket-tear {
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+    }
+
+    .ticket-tear::before,
+    .ticket-tear::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border);
+      z-index: 2;
+    }
+
+    .ticket-tear::before {
+      left: -13px;
+      box-shadow: inset -3px 0 6px rgba(58, 53, 50, 0.04);
+    }
+
+    .ticket-tear::after {
+      right: -13px;
+      box-shadow: inset 3px 0 6px rgba(58, 53, 50, 0.04);
+    }
+
+    .tear-line {
+      width: calc(100% - 36px);
+      margin: 0 auto;
+      border-top: 2px dashed #DDD3CA;
+    }
+
+    /* Talon inférieur du billet + Code-barres CSS */
+    .ticket-stub {
+      padding: 12px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF9 100%);
+    }
+
+    .barcode {
+      width: 100%;
+      max-width: 290px;
+      height: 46px;
+      border-radius: 4px;
+      opacity: 0.78;
+      background: repeating-linear-gradient(
+        90deg,
+        #3A3532 0px, #3A3532 2px,
+        transparent 2px, transparent 5px,
+        #3A3532 5px, #3A3532 6px,
+        transparent 6px, transparent 8px,
+        #5C544F 8px, #5C544F 12px,
+        transparent 12px, transparent 15px,
+        #3A3532 15px, #3A3532 17px,
+        transparent 17px, transparent 19px,
+        #3A3532 19px, #3A3532 22px,
+        transparent 22px, transparent 26px,
+        #5C544F 26px, #5C544F 27px,
+        transparent 27px, transparent 30px
+      );
+    }
+
+    .barcode-caption {
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      color: var(--text-muted);
+      margin-top: -10px;
+    }
+
+    .btn-ticket-action {
+      width: 100%;
+      max-width: 280px;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--blush), var(--peach));
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(232, 196, 196, 0.42);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-ticket-action:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-ticket-action.is-replay {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      box-shadow: none;
+    }
+
+    .btn-ticket-action.is-replay:hover {
+      color: var(--text);
+      border-color: var(--gold);
+    }
+
+    /* Zone révélée sous le billet */
+    .revealed-extra {
+      display: none;
+      margin-top: 18px;
+      text-align: center;
+      animation: pageFade 0.6s ease forwards;
+    }
+
+    .revealed-extra.show {
+      display: block;
+    }
+
+    .revealed-message {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.32rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .bp-photo-wrap {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      background: var(--bg-cream);
+      box-shadow: 0 12px 30px rgba(58, 53, 50, 0.08);
+    }
+
+    .bp-photo-wrap.no-img {
+      display: none;
+    }
+
+    .bp-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ===================== NAVIGATION INFERIEURE ===================== */
+    .bottom-nav {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(58, 53, 50, 0.05);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .dots-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #DDD3CA;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
+    /* ===================== LIGHTBOX ===================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 37, 34, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 88vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===================== CONFETTI CANVAS ===================== */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    /* ===================== RESPONSIVE MOBILE ===================== */
+    @media (max-width: 600px) {
+      .month-card {
+        padding: 24px 16px 22px;
+      }
+
+      .photo-grid[data-count="3"] {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .photo-grid[data-count="3"] .photo-slot:not(.missing):first-of-type {
+        grid-column: span 2;
+        grid-row: auto;
+        aspect-ratio: 16 / 10;
+      }
+      .photo-grid[data-count="3"] .photo-slot {
+        aspect-ratio: 1 / 1;
+      }
+
+      .route-city {
+        font-size: 1.25rem;
+      }
+
+      .destination-board {
+        min-width: 112px;
+        font-size: 0.94rem;
+        padding: 6px 10px;
+      }
+
+      .route-dot-line {
+        width: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas confettis pastel -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 1. ECRAN VERROUILLE (sans indice) -->
+  <section id="lock-screen" aria-label="Code d'accès">
+    <div class="lock-card" id="lock-card">
+      <h1 class="lock-year">2026</h1>
+      <p class="lock-subtitle">Accès privé</p>
+
+      <form class="pin-form" id="pin-form" autocomplete="off">
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="pin-input"
+            class="pin-input"
+            placeholder="••••••"
+            aria-label="Code d'accès"
+            autocapitalize="characters"
+            spellcheck="false"
+            required
+          />
+          <button type="button" class="toggle-eye" id="toggle-eye" aria-label="Afficher ou masquer le code">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <button type="submit" class="btn-primary">Ouvrir</button>
+      </form>
+
+      <p class="lock-error" id="lock-error">Code incorrect</p>
+    </div>
+  </section>
+
+  <!-- 2. APPLICATION LIVRET -->
+  <main id="app">
+    <header class="top-bar">
+      <span class="top-title" id="top-title">Notre année 2026</span>
+      <span id="page-counter">1 / 14</span>
+    </header>
+
+    <section class="book-stage" id="book-stage">
+      <!-- Page 1 : Couverture -->
+      <article class="page active" data-title="Notre année 2026">
+        <div class="cover-card">
+          <p class="cover-kicker">Rétrospective photo</p>
+          <h1 class="cover-title">Notre année</h1>
+          <div class="cover-year">2026</div>
+          <div class="cover-divider"></div>
+          <p class="cover-note">
+            Douze mois de souvenirs choisis avec douceur, et une petite surprise qui t'attend à la toute dernière page.
+          </p>
+          <button type="button" class="btn-primary" id="start-btn">Commencer</button>
+        </div>
+      </article>
+
+      <!-- Les 12 pages mensuelles sont injectées ici par JavaScript -->
+
+      <!-- Page 14 : Vrai Billet d'Avion Vertical -->
+      <article class="page" id="reveal-page" data-title="La surprise">
+        <div class="reveal-wrapper">
+          <div class="reveal-header">
+            <p class="reveal-kicker">Dernière étape</p>
+            <h2 class="reveal-title">Prête pour le décollage ?</h2>
+          </div>
+
+          <div class="ticket">
+            <!-- En-tête pastel -->
+            <div class="ticket-header">
+              <div class="ticket-header-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+                <span class="ticket-header-title">Boarding Pass</span>
+              </div>
+              <span class="ticket-header-sub">Surprise</span>
+            </div>
+
+            <!-- Corps du billet -->
+            <div class="ticket-body">
+              <div class="route-row">
+                <div class="route-stop">
+                  <div class="route-label">Départ</div>
+                  <div class="route-city">LYON</div>
+                </div>
+
+                <div class="route-connector" aria-hidden="true">
+                  <span class="route-dot-line"></span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                  </svg>
+                  <span class="route-dot-line"></span>
+                </div>
+
+                <div class="route-stop dest">
+                  <div class="route-label">Destination</div>
+                  <div class="destination-board" id="destination-board">???</div>
+                </div>
+              </div>
+
+              <div class="ticket-info-grid">
+                <div class="info-field">
+                  <div class="label">PASSAGERS</div>
+                  <div class="value">LES BIBI</div>
+                </div>
+                <div class="info-field">
+                  <div class="label">DATES</div>
+                  <div class="value">30 &amp; 31 JANVIER</div>
+                </div>
+                <div class="info-field">
+                  <div class="label">THÈME</div>
+                  <div class="value">BREAK AU SOLEIL</div>
+                </div>
+                <div class="info-field">
+                  <div class="label">EMBARQUEMENT</div>
+                  <div class="value">PRÉPARE TA VALISE</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Séparateur détachable avec encoches -->
+            <div class="ticket-tear" aria-hidden="true">
+              <div class="tear-line"></div>
+            </div>
+
+            <!-- Talon inférieur + Code-barres + Bouton -->
+            <div class="ticket-stub">
+              <div class="barcode" aria-hidden="true"></div>
+              <div class="barcode-caption">2026 • ESCAPADE • 2027</div>
+              <button type="button" class="btn-ticket-action" id="reveal-btn">
+                Dévoiler la destination
+              </button>
+            </div>
+          </div>
+
+          <!-- Message & photo optionnelle après révélation -->
+          <div class="revealed-extra" id="revealed-extra">
+            <p class="revealed-message">Cap sur Marrakech · 30 &amp; 31 janvier</p>
+            <div class="bp-photo-wrap" id="marrakech-photo-wrap">
+              <img id="marrakech-img" src="marrakech.jpg" alt="Marrakech" />
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="bottom-nav">
+      <button type="button" class="nav-btn" id="prev-btn" aria-label="Page précédente">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="dots-wrap" id="dots-wrap" aria-label="Progression du livret"></div>
+
+      <button type="button" class="nav-btn" id="next-btn" aria-label="Page suivante">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Lightbox photo -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu photo">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===================== 1. VERROUILLAGE ===================== */
+      const CORRECT_CODE = 'BIBI26';
+      const lockScreen = document.getElementById('lock-screen');
+      const lockCard = document.getElementById('lock-card');
+      const pinForm = document.getElementById('pin-form');
+      const pinInput = document.getElementById('pin-input');
+      const toggleEye = document.getElementById('toggle-eye');
+      const lockError = document.getElementById('lock-error');
+      const app = document.getElementById('app');
+
+      toggleEye.addEventListener('click', () => {
+        const isPassword = pinInput.type === 'password';
+        pinInput.type = isPassword ? 'text' : 'password';
+        toggleEye.innerHTML = isPassword
+          ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+               <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+               <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+               <line x1="1" y1="1" x2="23" y2="23"></line>
+             </svg>`
+          : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+               <circle cx="12" cy="12" r="3"></circle>
+             </svg>`;
+      });
+
+      pinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (pinInput.value.trim().toUpperCase() === CORRECT_CODE) {
+          lockError.classList.remove('show');
+          lockScreen.classList.add('unlocked');
+          app.classList.add('visible');
+        } else {
+          lockError.classList.add('show');
+          lockCard.classList.remove('shake');
+          void lockCard.offsetWidth;
+          lockCard.classList.add('shake');
+          pinInput.select();
+        }
+      });
+
+      /* ===================== 2. DONNEES DES 12 MOIS ===================== */
+      const MONTHS = [
+        { slug: 'janvier',   name: 'Janvier',   note: 'Entre manèges à sensations et la douceur de l’Italie.' },
+        { slug: 'fevrier',   name: 'Février',   note: 'Des chutes et des rires.' },
+        { slug: 'mars',      name: 'Mars',      note: 'Début du stage et nouveau pays.' },
+        { slug: 'avril',     name: 'Avril',     note: 'Enfin quelques visites.' },
+        { slug: 'mai',       name: 'Mai',       note: 'Des rencontres et des voyages.' },
+        { slug: 'juin',      name: 'Juin',      note: 'Une douceur avant le rush.' },
+        { slug: 'juillet',   name: 'Juillet',   note: 'L’Albanie, un pays de liberté.' },
+        { slug: 'aout',      name: 'Août',      note: 'Retour à Malte et ce qui va avec.' },
+        { slug: 'septembre', name: 'Septembre', note: 'Saison terminée et début d’une nouvelle vie.' },
+        { slug: 'octobre',   name: 'Octobre',   note: 'Place aux nouveaux arrivants.' },
+        { slug: 'novembre',  name: 'Novembre',  note: 'Entre beau et mauvais temps.' },
+        { slug: 'decembre',  name: 'Décembre',  note: 'Une fin d’année tout en lumière.' }
+      ];
+
+      const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.JPG', '.JPEG'];
+      const bookStage = document.getElementById('book-stage');
+      const revealPage = document.getElementById('reveal-page');
+
+      MONTHS.forEach((month) => {
+        const article = document.createElement('article');
+        article.className = 'page';
+        article.setAttribute('data-title', `${month.name} 2026`);
+
+        const slotsHtml = [1, 2, 3, 4].map((num) => `
+          <div class="photo-slot" data-month="${month.slug}">
+            <img
+              data-base="${month.slug}-${num}"
+              data-ext-index="0"
+              src="${month.slug}-${num}${IMAGE_EXTENSIONS[0]}"
+              alt="${month.name} 2026 — Photo ${num}"
+              loading="lazy"
+            />
+          </div>
+        `).join('');
+
+        article.innerHTML = `
+          <div class="month-card">
+            <header class="month-header">
+              <div class="month-year">2026</div>
+              <h2 class="month-title">${month.name}</h2>
+              <p class="month-note">${month.note}</p>
+              <div class="month-divider"></div>
+            </header>
+
+            <div class="photo-grid" data-month="${month.slug}" data-count="4">
+              ${slotsHtml}
+            </div>
+
+            <div class="empty-month-placeholder" data-month="${month.slug}">
+              <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="m21 15-5-5L5 21"></path>
+              </svg>
+              <p>Ajoutez vos photos (ex. <strong>${month.slug}-1.jpg</strong> ou <strong>.jpeg</strong>)</p>
+              <code>${month.slug}-1 à ${month.slug}-4</code>
+            </div>
+          </div>
+        `;
+
+        bookStage.insertBefore(article, revealPage);
+      });
+
+      /* ===================== 3. GRILLES ADAPTATIVES + FALLBACK ===================== */
+      function updateMonthGrid(slug) {
+        const grid = document.querySelector(`.photo-grid[data-month="${slug}"]`);
+        const placeholder = document.querySelector(`.empty-month-placeholder[data-month="${slug}"]`);
+        if (!grid) return;
+
+        const visibleSlots = grid.querySelectorAll('.photo-slot:not(.missing)').length;
+        if (visibleSlots === 0) {
+          grid.style.display = 'none';
+          if (placeholder) placeholder.classList.add('visible');
+        } else {
+          grid.style.display = 'grid';
+          grid.setAttribute('data-count', String(visibleSlots));
+          if (placeholder) placeholder.classList.remove('visible');
+        }
+      }
+
+      document.querySelectorAll('.photo-slot img').forEach((img) => {
+        const slot = img.closest('.photo-slot');
+        const slug = slot.getAttribute('data-month');
+
+        img.addEventListener('error', () => {
+          const nextIdx = parseInt(img.getAttribute('data-ext-index'), 10) + 1;
+          if (nextIdx < IMAGE_EXTENSIONS.length) {
+            img.setAttribute('data-ext-index', String(nextIdx));
+            img.src = img.getAttribute('data-base') + IMAGE_EXTENSIONS[nextIdx];
+          } else {
+            slot.classList.add('missing');
+            updateMonthGrid(slug);
+          }
+        });
+
+        img.addEventListener('load', () => {
+          slot.classList.remove('missing');
+          updateMonthGrid(slug);
+        });
+
+        img.addEventListener('click', () => {
+          if (!slot.classList.contains('missing')) {
+            openLightbox(img.src, img.alt);
+          }
+        });
+      });
+
+      // Fallback photo optionnelle Marrakech
+      const marrakechImg = document.getElementById('marrakech-img');
+      const marrakechWrap = document.getElementById('marrakech-photo-wrap');
+      if (marrakechImg && marrakechWrap) {
+        let mkIdx = 0;
+        marrakechImg.addEventListener('error', () => {
+          mkIdx++;
+          if (mkIdx < IMAGE_EXTENSIONS.length) {
+            marrakechImg.src = 'marrakech' + IMAGE_EXTENSIONS[mkIdx];
+          } else {
+            marrakechWrap.classList.add('no-img');
+          }
+        });
+      }
+
+      /* ===================== 4. NAVIGATION DU LIVRET ===================== */
+      const pages = Array.from(document.querySelectorAll('.page'));
+      const dotsWrap = document.getElementById('dots-wrap');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const pageCounter = document.getElementById('page-counter');
+      const topTitle = document.getElementById('top-title');
+      const startBtn = document.getElementById('start-btn');
+
+      let currentIndex = 0;
+
+      pages.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Aller à la page ${idx + 1}`);
+        dot.addEventListener('click', () => goToPage(idx));
+        dotsWrap.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsWrap.querySelectorAll('.dot'));
+
+      function goToPage(index) {
+        if (index < 0 || index >= pages.length) return;
+        pages[currentIndex].classList.remove('active');
+        dots[currentIndex].classList.remove('active');
+
+        currentIndex = index;
+        pages[currentIndex].classList.add('active');
+        dots[currentIndex].classList.add('active');
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === pages.length - 1;
+        pageCounter.textContent = `${currentIndex + 1} / ${pages.length}`;
+        topTitle.textContent = pages[currentIndex].getAttribute('data-title') || 'Notre année 2026';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      prevBtn.addEventListener('click', () => goToPage(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToPage(currentIndex + 1));
+      startBtn.addEventListener('click', () => goToPage(1));
+      goToPage(0);
+
+      // Clavier
+      document.addEventListener('keydown', (e) => {
+        if (!app.classList.contains('visible')) return;
+        if (lightbox.classList.contains('open')) {
+          if (e.key === 'Escape') closeLightbox();
+          return;
+        }
+        if (e.key === 'ArrowRight') goToPage(currentIndex + 1);
+        if (e.key === 'ArrowLeft') goToPage(currentIndex - 1);
+      });
+
+      // Swipe tactile mobile
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      bookStage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      bookStage.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const delta = touchEndX - touchStartX;
+        if (Math.abs(delta) > 55) {
+          if (delta < 0) goToPage(currentIndex + 1);
+          else goToPage(currentIndex - 1);
+        }
+      }, { passive: true });
+
+      /* ===================== 5. LIGHTBOX ===================== */
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      function openLightbox(src, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || '';
+        lightbox.classList.add('open');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      /* ===================== 6. ANIMATION BILLET D'AVION ===================== */
+      const CITIES = [
+        'LISBONNE', 'ROME', 'BARCELONE', 'MADRID',
+        'PALERME', 'SÉVILLE', 'PORTO', 'ATHÈNES',
+        'MAJORQUE', 'VENISE', 'VALENCE', 'FLORENCE'
+      ];
+      const FINAL_DESTINATION = 'MARRAKECH';
+
+      const board = document.getElementById('destination-board');
+      const revealBtn = document.getElementById('reveal-btn');
+      const extraWrap = document.getElementById('revealed-extra');
+      let rouletteTimer = null;
+
+      function startRevealAnimation() {
+        clearInterval(rouletteTimer);
+        revealBtn.disabled = true;
+        revealBtn.textContent = 'En cours...';
+        revealBtn.classList.remove('is-replay');
+        extraWrap.classList.remove('show');
+        board.classList.remove('landed');
+        board.classList.add('spinning');
+
+        let steps = 0;
+        const maxSteps = 22;
+
+        rouletteTimer = setInterval(() => {
+          board.textContent = CITIES[steps % CITIES.length];
+          steps++;
+
+          if (steps >= maxSteps) {
+            clearInterval(rouletteTimer);
+            board.classList.remove('spinning');
+            board.classList.add('landed');
+            board.textContent = FINAL_DESTINATION;
+            extraWrap.classList.add('show');
+            revealBtn.disabled = false;
+            revealBtn.textContent = "Rejouer l'animation";
+            revealBtn.classList.add('is-replay');
+            launchConfetti();
+          }
+        }, 90);
+      }
+
+      revealBtn.addEventListener('click', startRevealAnimation);
+
+      /* ===================== 7. CONFETTIS PASTEL ===================== */
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiAnimId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function launchConfetti() {
+        const colors = ['#E8C4C4', '#F2D7C9', '#C5D5CB', '#D4B483', '#DFD3E3', '#FFFFFF'];
+        confettiPieces = Array.from({ length: 110 }, () => ({
+          x: canvas.width * 0.5 + (Math.random() - 0.5) * 160,
+          y: canvas.height * 0.42,
+          r: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 10,
+          vy: Math.random() * -11 - 3,
+          gravity: 0.24,
+          tilt: Math.random() * 10,
+          tiltSpeed: (Math.random() - 0.5) * 0.15,
+          opacity: 1
+        }));
+
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+
+        confettiPieces.forEach((p) => {
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.tilt += p.tiltSpeed;
+          if (p.y > canvas.height * 0.72) {
+            p.opacity -= 0.015;
+          }
+
+          if (p.opacity > 0 && p.y < canvas.height + 30) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.tilt);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.65);
+            ctx.restore();
+          }
+        });
+
+        if (alive) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
